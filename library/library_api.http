@@ -1,0 +1,366 @@
+### 1. Kreiranje autora
+POST http://127.0.0.1:8000/api/authors/
+Content-Type: application/json
+
+{
+    "first_name": "Ivo",
+    "last_name": "Andric",
+    "birth_year": 1892
+}
+
+
+### 2. Kreiranje knjige
+POST http://127.0.0.1:8000/api/books/
+Content-Type: application/json
+
+{
+    "title": "Na Drini cuprija",
+    "isbn": "9788652100001",
+    "author": 1,
+    "publication_year": 1945,
+    "total_copies": 3
+}
+
+### 3. Lista autora
+GET http://127.0.0.1:8000/api/authors/
+Accept: application/json
+
+### 4. Lista knjiga
+GET http://127.0.0.1:8000/api/books/
+Accept: application/json
+
+### 5. Pretraga knjige po naslovu
+GET http://127.0.0.1:8000/api/books/?search=Drini
+Accept: application/json
+
+### 6. Pretraga knjiga po prezimenu autora
+GET http://127.0.0.1:8000/api/books/?search=Andric
+Accept: application/json
+
+### 7. Filtriranje knjiga po autoru
+GET http://127.0.0.1:8000/api/books/?author=1
+Accept: application/json
+
+### 8. Filtriranje knjiga od 1940. do 1950.
+GET http://127.0.0.1:8000/api/books/?publication_year_min=1940&publication_year_max=1950
+Accept: application/json
+
+### 9. Knjige autora sa ID 1
+GET http://127.0.0.1:8000/api/authors/1/books/
+Accept: application/json
+
+### 10. Pozajmljivanje knjige
+POST http://127.0.0.1:8000/api/books/1/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Petar Petrovic",
+    "member_email": "petar@example.com"
+}
+
+### 11. Provera dostupnih primeraka
+GET http://127.0.0.1:8000/api/books/1/
+Accept: application/json
+
+### 12. Lista svih pozajmica
+GET http://127.0.0.1:8000/api/loans/
+Accept: application/json
+
+### 13. Detalji pozajmice
+GET http://127.0.0.1:8000/api/loans/1/
+Accept: application/json
+
+### 14. Vraćanje knjige
+POST http://127.0.0.1:8000/api/loans/1/return/
+Content-Type: application/json
+
+### 15. Provera dostupnih primeraka nakon vraćanja
+GET http://127.0.0.1:8000/api/books/1/
+Accept: application/json
+
+### 16. Pokušaj ponovnog vraćanja
+POST http://127.0.0.1:8000/api/loans/1/return/
+Content-Type: application/json
+
+### 17. Pozajmica - zauzimanje prvog primerka
+POST http://127.0.0.1:8000/api/books/1/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Ana Anic",
+    "member_email": "ana@example.com"
+}
+
+### 18. Pozajmica drugog primerka
+POST http://127.0.0.1:8000/api/books/1/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Marko Markovic",
+    "member_email": "marko@example.com"
+}
+
+### 19. Pozajmica trećeg primerka
+POST http://127.0.0.1:8000/api/books/1/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Jovana Jovanovic",
+    "member_email": "jovana@example.com"
+}
+
+### 20. Pozajmica kada nema slobodnih primeraka
+POST http://127.0.0.1:8000/api/books/1/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Nikola Nikolic",
+    "member_email": "nikola@example.com"
+}
+
+### 21. Kreiranje druge knjige
+POST http://127.0.0.1:8000/api/books/
+Content-Type: application/json
+
+{
+    "title": "Prokleta avlija",
+    "isbn": "9788652100002",
+    "author": 1,
+    "publication_year": 1954,
+    "total_copies": 5
+}
+
+### 22. Prva aktivna pozajmica za Petra
+POST http://127.0.0.1:8000/api/books/2/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Petar Petrovic",
+    "member_email": "petar@example.com"
+}
+
+### 23. Druga aktivna pozajmica za Petra
+POST http://127.0.0.1:8000/api/books/2/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Petar Petrovic",
+    "member_email": "petar@example.com"
+}
+
+### 24. Treća aktivna pozajmica za Petra
+POST http://127.0.0.1:8000/api/books/2/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Petar Petrovic",
+    "member_email": "petar@example.com"
+}
+
+### 25. Četvrta aktivna pozajmica - očekivana greška
+POST http://127.0.0.1:8000/api/books/2/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Petar Petrovic",
+    "member_email": "petar@example.com"
+}
+
+### 27. Lista prekoračenih pozajmica
+GET http://127.0.0.1:8000/api/loans/?overdue=true
+Accept: application/json
+
+
+### 28. Neispravan ISBN - očekivana greška
+POST http://127.0.0.1:8000/api/books/
+Content-Type: application/json
+
+{
+    "title": "Test knjiga",
+    "isbn": "12345",
+    "author": 1,
+    "publication_year": 2020,
+    "total_copies": 2
+}
+
+### 29. Neispravna godina izdanja
+POST http://127.0.0.1:8000/api/books/
+Content-Type: application/json
+
+{
+    "title": "Test knjiga",
+    "isbn": "9781234567890",
+    "author": 1,
+    "publication_year": 2035,
+    "total_copies": 2
+}
+
+### 30. Negativan broj primeraka
+POST http://127.0.0.1:8000/api/books/
+Content-Type: application/json
+
+{
+    "title": "Test knjiga",
+    "isbn": "9781234567891",
+    "author": 1,
+    "publication_year": 2020,
+    "total_copies": -2
+}
+
+### 31. Buduća godina rođenja autora
+POST http://127.0.0.1:8000/api/authors/
+Content-Type: application/json
+
+{
+    "first_name": "Test",
+    "last_name": "Author",
+    "birth_year": 2035
+}
+
+### 32. Izmena autora
+PUT http://127.0.0.1:8000/api/authors/1/
+Content-Type: application/json
+
+{
+    "first_name": "Ivo",
+    "last_name": "Andric",
+    "birth_year": 1892
+}
+
+### 33. Parcijalna izmena autora
+PATCH http://127.0.0.1:8000/api/authors/1/
+Content-Type: application/json
+
+{
+    "last_name": "Andric Test"
+}
+
+### 34. Kompletna izmena knjige
+PUT http://127.0.0.1:8000/api/books/1/
+Content-Type: application/json
+
+{
+    "title": "Na Drini cuprija - izdanje 2026",
+    "isbn": "9788652100001",
+    "author": 1,
+    "publication_year": 1945,
+    "total_copies": 3
+}
+
+### 35. Parcijalna izmena knjige
+PATCH http://127.0.0.1:8000/api/books/1/
+Content-Type: application/json
+
+{
+    "title": "Na Drini cuprija - novo izdanje"
+}
+
+### 36. Kreiranje test autora
+POST http://127.0.0.1:8000/api/authors/
+Content-Type: application/json
+
+{
+    "first_name": "Test",
+    "last_name": "Delete",
+    "birth_year": 1980
+}
+
+### 37. Brisanje test autora
+DELETE http://127.0.0.1:8000/api/authors/2/
+
+### 38. Kreiranje test knjige
+POST http://127.0.0.1:8000/api/books/
+Content-Type: application/json
+
+{
+    "title": "Knjiga za brisanje",
+    "isbn": "9781234567892",
+    "author": 1,
+    "publication_year": 2020,
+    "total_copies": 1
+}
+
+### 39. Brisanje test knjige
+DELETE http://127.0.0.1:8000/api/books/3/
+
+
+### 40. Sortiranje knjiga po naslovu
+GET http://127.0.0.1:8000/api/books/?ordering=title
+Accept: application/json
+
+### 41. Sortiranje knjiga po godini izdanja
+GET http://127.0.0.1:8000/api/books/?ordering=publication_year
+Accept: application/json
+
+### 42. Direktno kreiranje pozajmice - očekivana greška
+POST http://127.0.0.1:8000/api/loans/
+Content-Type: application/json
+
+{
+    "book": 1,
+    "member_name": "Test User",
+    "member_email": "test@example.com"
+}
+
+### 43. Brisanje pozajmice - očekivana greška
+DELETE http://127.0.0.1:8000/api/loans/1/
+
+### 44. PUT pozajmice - očekivana greška
+PUT http://127.0.0.1:8000/api/loans/1/
+Content-Type: application/json
+
+{
+    "member_name": "Promenjen korisnik"
+}
+
+### 45. PATCH pozajmice - očekivana greška
+PATCH http://127.0.0.1:8000/api/loans/1/
+Content-Type: application/json
+
+{
+    "member_name": "Promenjen korisnik"
+}
+
+### 46. Neispravan email - očekivana greška
+POST http://127.0.0.1:8000/api/books/2/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Test User",
+    "member_email": "neispravan-email"
+}
+
+### Nedostaje email - očekivana greška 400
+POST http://127.0.0.1:8000/api/books/2/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Test User"
+}
+
+
+### Duplirani ISBN - očekivana greška 400
+POST http://127.0.0.1:8000/api/books/
+Content-Type: application/json
+
+{
+    "title": "Test dupliranog ISBN-a",
+    "isbn": "9788652100001",
+    "author": 1,
+    "publication_year": 2020,
+    "total_copies": 2
+}
+
+
+### Nepostojeca knjiga - očekivana greška 400
+POST http://127.0.0.1:8000/api/books/9999/borrow/
+Content-Type: application/json
+
+{
+    "member_name": "Test User",
+    "member_email": "test@example.com"
+}
+
+### Nepostojeca pozajmica - očekivana greška 400
+POST http://127.0.0.1:8000/api/loans/9999/return/
+Content-Type: application/json
